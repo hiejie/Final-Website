@@ -2,21 +2,6 @@
    LANDING PAGE (index.html)
 ======================= */
 
-/* Header
-.site-header {
-  padding: 20px 10px;
-  text-align: center;
-  background: rgba(0,0,0,0.5);
-}
-
-.site-header h1 {
-  font-size: 2rem;
-  letter-spacing: 2px;
-}
-  */
-
-/* Card Container */
-
 /* Add floating animation */
 @keyframes float {
   0%, 100% {
@@ -27,7 +12,6 @@
   }
 }
 
-/* Add glow animation */
 @keyframes glow {
   0%, 100% {
     box-shadow: 0 10px 40px rgba(219, 64, 85, 0.801);
@@ -45,6 +29,8 @@
   perspective: 1200px;
   padding: 20px;
   position: relative;
+  min-height: 100vh;
+  z-index: 2;
 }
 
 
@@ -52,7 +38,7 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  transform: translate(-50%, -120%);
+  transform: translate(-50%, -50%);
   font-size: 2rem;
   font-weight: bold;
   color: #fff;
@@ -68,7 +54,7 @@
   max-width: 350px;
   aspect-ratio: 3/4;
   position: relative;
-  animation: float 3s ease-in-out infinite; /* Apply the floating effect */
+  animation: float 3s ease-in-out infinite;
 }
 
 .card-inner {
@@ -92,7 +78,7 @@
   border-radius: 20px;
   overflow: hidden;
   box-shadow: 0 10px 20px rgba(0,0,0,0.25);
-  animation: glow 2s ease-in-out infinite; /* Apply the floating effect */
+  animation: glow 2s ease-in-out infinite;
 }
 
 .card-front img,
@@ -104,33 +90,35 @@
 
 .card-back {
   transform: rotateY(180deg);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  background: #fff;
+  position: relative;
+  background: transparent;
+  overflow: hidden;
+  backface-visibility: hidden;
 }
 
 /*BUTTON EFFECT*/
 .card-back button {
-  margin-top: 15px;
-  padding: 12px 30px;
-  font-size: 1.1rem;
+  margin-bottom: 15px;
+  padding: 10px 10px;
+  font-size: 1.2rem;
   font-weight: bold;
-  border: 3px solid #d946ef;
+  border: 3px solid #ef46b7;
   border-radius: 20px;
-  background: linear-gradient(135deg, #1a0b2e 0%, #4a1942 100%);
-  color: #ff10f0;
-  text-shadow: 0 0 10px #d946ef, 0 0 20px #d946ef;
+  background: linear-gradient(135deg, #1a0b2e 0%, #4a1933 100%);
+  color: #ff109b;
+  text-shadow: 0 0 10px #ef46bc, 0 0 20px #ef46ae;
   cursor: pointer;
-  transition: all 0.4s ease;
-  margin-bottom: 50px;
-  box-shadow: 0 0 20px rgba(217, 70, 239, 0.3),
-              inset 0 0 20px rgba(217, 70, 239, 0.1);
-  position: relative;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  box-shadow: 0 0 20px rgba(239, 70, 177, 0.3),
+              inset 0 0 20px rgba(239, 70, 171, 0.1);
+  position: absolute;
   overflow: hidden;
   font-family: 'Impact', 'Arial Black', sans-serif;
   letter-spacing: 1px;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
 }
 
 .card-back button::before {
@@ -158,12 +146,12 @@
 .card-back button:hover {
   background: linear-gradient(135deg, #0a0015 0%, #2d0a26 100%);
   color: #fff;
-  border-color: #ff10f0;
-  box-shadow: 0 0 30px rgba(217, 70, 239, 0.8),
-              0 0 50px rgba(217, 70, 239, 0.5),
+  border-color: #ff29b0;
+  box-shadow: 0 0 30px rgba(239, 70, 191, 0.8),
+              0 0 50px rgba(239, 70, 124, 0.5),
               inset 0 0 30px rgba(217, 70, 239, 0.3);
-  text-shadow: 0 0 15px #ff10f0, 0 0 30px #ff10f0;
-  transform: scale(1.05) translateY(-2px);
+  text-shadow: 0 0 15px #ff109f, 0 0 30px #ff1097;
+  transform: translateX(-50%) translateY(-2px) scale(1.05);
   animation: spookyPulse 0.5s ease-in-out infinite alternate;
 }
 
@@ -201,9 +189,18 @@
   }
 }
 
-
-
 /* Video Background */
+body.index-page {
+  background: url("/images/card-background.jpg") no-repeat center center fixed;
+  background-size: cover;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
 .video-background {
   position: fixed;
   top: 0;
@@ -212,6 +209,7 @@
   height: 100%;
   z-index: 0;
   overflow: hidden;
+  pointer-events: none;
 }
 
 .video-background video {
@@ -224,9 +222,10 @@
   height: auto;
   transform: translate(-50%, -50%);
   object-fit: cover;
+  mix-blend-mode: lighten;
+  opacity: 0.8;
 }
 
-/* If you want to remove green screen effect with CSS filter */
 .video-background video {
   position: absolute;
   top: 50%;
@@ -241,8 +240,30 @@
   mix-blend-mode: screen;
 }
 
-/* Make sure your content stays on top */
-.container {
-  position: relative;
-  z-index: 2;
+
+
+.draculaura-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+
+/* Tablet */
+@media (min-width:768px) and (max-width:1023px){
+  .card {
+    max-width: 350px;
+  }
+
+   #enterBtn {
+    margin-bottom: 40px;
+    font-size: 1.2rem;
+  }
+
+}
+/* Mobile and small tablets */
+@media (max-width:767px) {
+#enterBtn {margin-bottom: 30px;
+font-size: 1rem;}
 }
